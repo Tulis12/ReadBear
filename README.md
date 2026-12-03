@@ -1,17 +1,16 @@
 <p align="center">
-<img src="metadata/en-US/images/readbear_logo.png" width="300">
+    <img src="fastlane/assets/readbear_logo.png" width="300">
 </p>
 
 # ReadBear
 
 ### A cute and chill CBZ, PDF, EPUB reader that's ridiculously configurable&nbsp;-&nbsp;for free!
 
-[<img src="assets/get-it-on-play.png" alt="Get it on Google Play" height="80">](https://play.google.com/store/apps/details?id=dev.tulis.readbear) [<img src="https://f-droid.org/badge/get-it-on.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/packages/dev.tulis.readbear) [<img src="https://github.com/user-attachments/assets/713d71c5-3dec-4ec4-a3f2-8d28d025a9c6" alt="Get it on Obtainium" height="80">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Tulis12/ReadBear)
+[<img src="fastlane/assets/get-it-on-play.png" alt="Get it on Google Play" height="80">](https://play.google.com/store/apps/details?id=dev.tulis.readbear) [<img src="https://f-droid.org/badge/get-it-on.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/packages/dev.tulis.readbear) [<img src="https://github.com/user-attachments/assets/713d71c5-3dec-4ec4-a3f2-8d28d025a9c6" alt="Get it on Obtainium" height="80">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Tulis12/ReadBear)
 
 > [!NOTE]
 > **The app is now on Google Play!**  
-> Go check out the app on the store here:
-> [Google Play](https://play.google.com/store/apps/details?id=dev.tulis.readbear).
+> Go check out the app on the store here: [Google Play](https://play.google.com/store/apps/details?id=dev.tulis.readbear)
 
 ### Installation
 
@@ -29,7 +28,12 @@ Guide for manual downloads:
 
 ## Screenshots
 
-<img src="https://raw.githubusercontent.com/Tulis12/ReadBear/dev/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="22.5%"><img src="https://raw.githubusercontent.com/Tulis12/ReadBear/dev/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="22.5%"><img src="https://raw.githubusercontent.com/Tulis12/ReadBear/dev/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="22.5%"><img src="https://raw.githubusercontent.com/Tulis12/ReadBear/dev/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="22.5%">
+<p>
+    <img src="fastlane/assets/screenshots/1.jpg" width="22.5%">
+    <img src="fastlane/assets/screenshots/2.jpg" width="22.5%">
+    <img src="fastlane/assets/screenshots/3.jpg" width="22.5%">
+    <img src="fastlane/assets/screenshots/4.jpg" width="22.5%">
+</p>
 
 ### Features
 
@@ -43,15 +47,15 @@ Guide for manual downloads:
 ### Supported formats
 
 | Format | Support | Info                              |
-| ------ | ------- | --------------------------------- |
-| EPUB   | ✅      | Customization options are coming! |
-| CBZ    | ✅      | Metadata is not yet supported     |
-| PDF    | ✅      | Metadata is not yet supported     |
-| CBR    | ⌛      | In near future                    |
-| MOBI   | ⌛      | In farther than near future       |
+|--------|---------|-----------------------------------|
+| EPUB   | ✅       | Customization options are coming! |
+| CBZ    | ✅       | Metadata is not yet supported     |
+| PDF    | ✅       | Metadata is not yet supported     |
+| CBR    | ⌛       | In near future                    |
+| MOBI   | ⌛       | In farther than near future       |
 
-✅ - all reading features are supported  
 ✅➕ - all reading features are supported, along with additional ones  
+✅ - all reading features are supported  
 ⚠️ - reading is supported, but not all format features are (for example metadata)  
 ⌛ - format is on the roadmap
 
