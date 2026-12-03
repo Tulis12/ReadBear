@@ -9,6 +9,30 @@ plugins {
 }
 
 android {
+    flavorDimensions += "distributor"
+
+    productFlavors {
+        create("play") {
+            dimension = "distributor"
+            buildConfigField("String", "DISTRIBUTOR", "\"Google Play\"")
+        }
+
+        create("fdroid") {
+            dimension = "distributor"
+            buildConfigField("String", "DISTRIBUTOR", "\"F-Droid\"")
+        }
+
+        create("github") {
+            dimension = "distributor"
+            buildConfigField("String", "DISTRIBUTOR", "\"Github\"")
+        }
+
+        create("dev") {
+            dimension = "distributor"
+            buildConfigField("String", "DISTRIBUTOR", "\"dev build\"")
+        }
+    }
+
     buildFeatures {
         buildConfig = true
     }
@@ -27,6 +51,15 @@ android {
                 keyPassword = System.getenv("KEY_PASSWORD")
             }
         }
+
+        if (project.hasProperty("signReleasePlay")) {
+            create("release") {
+                storeFile = file("../google-upload-release.jks")
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("KEY_ALIAS")
+                keyPassword = System.getenv("KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
@@ -38,7 +71,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
 
-            if (project.hasProperty("signRelease")) {
+            if (project.hasProperty("signRelease") || project.hasProperty("signReleasePlay")) {
                 signingConfig = signingConfigs.getByName("release")
             }
         }
@@ -53,8 +86,8 @@ android {
         applicationId = "dev.tulis.readbear"
         minSdk = 24
         targetSdk = 37
-        versionCode = 24
-        versionName = "v0.9.1-beta"
+        versionCode = 26
+        versionName = "v0.9.4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -74,6 +107,9 @@ android {
 }
 
 dependencies {
+    androidTestImplementation("tools.fastlane:screengrab:2.1.1")
+    androidTestImplementation("androidx.test:rules:1.6.1")
+
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.appcompat)
@@ -147,4 +183,6 @@ dependencies {
 
 //    implementation("sh.calvin.reorderable:reorderable:3.1.0")
     implementation("io.github.tulis12:reorderable:3.2.1-tulis.1")
+
+    implementation("me.rmyhal.contentment:contentment:2.1.0")
 }
