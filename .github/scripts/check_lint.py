@@ -1,12 +1,10 @@
-import xml.etree.ElementTree as ET
 import sys
+import xml.etree.ElementTree as ET
 
 REPORT = "app/build/reports/lint-results-debug.xml"
 
 # This checks will cause the actions to fail
-ALLOWED = {
-    "PluralsCandidate"
-}
+ALLOWED = {"PluralsCandidate"}
 
 root = ET.parse(REPORT).getroot()
 
@@ -22,10 +20,7 @@ if errors:
     print(f"Found {len(errors)} selected lint issues:\n")
 
     for issue in errors:
-        print(
-            f"{issue.get('id')}: "
-            f"{issue.get('message')}"
-        )
+        print(f"{issue.get('id')}: {issue.get('message')}")
 
         location = issue.find("location")
         if location is not None:
