@@ -1,2 +1,3 @@
 .github/* -linguist-detectable
 .githooks/* -linguist-detectable
+.fastlane/* -linguist-detectable
