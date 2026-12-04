@@ -10,11 +10,12 @@ APK = Path("app/build/outputs/apk/release/app-release.apk")
 
 PERMISSIONS = {}
 
+
 def find_aapt() -> Path | None:
     sdk = (
-            os.environ.get("ANDROID_HOME")
-            or os.environ.get("ANDROID_SDK_ROOT")
-            or str(Path.home() / "Android" / "Sdk")
+        os.environ.get("ANDROID_HOME")
+        or os.environ.get("ANDROID_SDK_ROOT")
+        or str(Path.home() / "Android" / "Sdk")
     )
 
     build_tools = Path(sdk) / "build-tools"
@@ -26,8 +27,7 @@ def find_aapt() -> Path | None:
     versions = sorted(
         (p for p in build_tools.iterdir() if p.is_dir()),
         key=lambda p: tuple(
-            int(x) if x.isdigit() else x
-            for x in re.findall(r"\d+|[^\d]+", p.name)
+            int(x) if x.isdigit() else x for x in re.findall(r"\d+|[^\d]+", p.name)
         ),
     )
 
@@ -75,11 +75,7 @@ def main() -> int:
         )
     )
 
-    expected = {
-        permission
-        for permission, allowed in PERMISSIONS.items()
-        if allowed
-    }
+    expected = {permission for permission, allowed in PERMISSIONS.items() if allowed}
 
     extra = sorted(actual - expected)
     missing = sorted(expected - actual)
