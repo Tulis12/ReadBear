@@ -97,7 +97,7 @@
     <string name="unsafe_migration_dont_close_the_app">Migración insegura, ¡no cierres la aplicación!</string>
     <string name="create_folder">Crear una carpeta</string>
     <string name="hover_here_to_go_up">Suelta aquí para mover a la carpeta principal</string>
-    <string name="are_you_sure_you_want_to_discard_changes">¿Estas seguro que quieres descartar los cambios y salir?</string>
+    <string name="are_you_sure_you_want_to_discard_changes">¿Estás seguro que quieres descartar los cambios y salir?</string>
     <string name="time_clock_enabled">Tiempo de lectura</string>
     <string name="confirm_snippet_delete">¿Seguro que quieres eliminar este fragmento? Esto no eliminará tu copia local.</string>
     <string name="updating">Actualizando datos a la nueva versión</string>
@@ -123,7 +123,7 @@
     <string name="settings">Configuración</string>
     <string name="error_no_space_left">¡No hay suficiente espacio en el dispositivo!</string>
     <string name="pdf">PDF</string>
-    <string name="page_attrib">(p.%1d)</string>
+    <string name="page_attrib">(p. %1d)</string>
     <string name="save_as_file">Guardar como archivo</string>
     <string name="sample_tooltip">Ejemplo de información emergente</string>
     <string name="deselect">Deseleccionar</string>
@@ -133,4 +133,6 @@
     <string name="flipping">Paginado</string>
     <string name="book_format">Formato de libro</string>
     <string name="this_pdf_settings">Configuración de este PDF:</string>
+    <string name="theme">Modo de tema:</string>
+    <string name="hang_on">Espera…</string>
 </resources>
