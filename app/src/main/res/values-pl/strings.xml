@@ -135,4 +135,5 @@
     <string name="migration_x_from_y">Migracja %1$d z %2$d</string>
     <string name="migrate_unsafely">Podejmij się niebezpiecznej migracji</string>
     <string name="create_folder">Utwórz folder</string>
+    <string name="create">Utwórz</string>
 </resources>
