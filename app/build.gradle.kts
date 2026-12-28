@@ -86,8 +86,8 @@ android {
         applicationId = "dev.tulis.readbear"
         minSdk = 24
         targetSdk = 37
-        versionCode = 27
-        versionName = "v0.9.5"
+        versionCode = 28
+        versionName = "v0.9.6"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
