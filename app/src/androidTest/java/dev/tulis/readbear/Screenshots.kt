@@ -1,17 +1,10 @@
 package dev.tulis.readbear
 
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.test.isDialog
-import androidx.compose.ui.test.isRoot
-import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performKeyInput
-import androidx.compose.ui.test.pressKey
 import androidx.test.espresso.Espresso.pressBack
-import androidx.test.ext.junit.rules.ActivityScenarioRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -23,12 +16,10 @@ import tools.fastlane.screengrab.locale.LocaleTestRule
 class Screenshots {
 
     @get:Rule
-    val activityRule = ActivityScenarioRule(MainActivity::class.java)
+    val composeTestRule = createAndroidComposeRule<MainActivity>()
 
-    @get:Rule
-    val composeTestRule = createComposeRule()
-
-    @Rule @JvmField
+    @Rule
+    @JvmField
     val localeTestRule = LocaleTestRule()
 
     @Test
@@ -39,30 +30,37 @@ class Screenshots {
                 .fetchSemanticsNodes()
                 .isNotEmpty()
         }
-        composeTestRule.waitForIdle()
 
+        composeTestRule.waitForIdle()
         Screengrab.screenshot("1")
 
-        composeTestRule.onNodeWithTag("settings_button", useUnmergedTree = true).performClick()
+        composeTestRule.onNodeWithTag(
+            "settings_button", useUnmergedTree = true
+        ).performClick()
+
         composeTestRule.waitForIdle()
         Screengrab.screenshot("2")
 
-        composeTestRule.onNodeWithTag("settings_tab_APPEARANCE", useUnmergedTree = true).performClick()
+        composeTestRule.onNodeWithTag(
+            "settings_tab_APPEARANCE", useUnmergedTree = true
+        ).performClick()
+
         composeTestRule.waitForIdle()
         Screengrab.screenshot("3")
 
-        composeTestRule
-            .onAllNodes(isRoot())[1]
-            .performKeyInput {
-                pressKey(Key.Back)
-            }
+        pressBack()
 
-        composeTestRule.onNodeWithTag("menu_burger", useUnmergedTree = true).performClick()
+        composeTestRule.onNodeWithTag(
+            "menu_burger", useUnmergedTree = true
+        ).performClick()
+
         composeTestRule.waitForIdle()
 
-        composeTestRule.onNodeWithTag("menu_snippets", useUnmergedTree = true).performClick()
-        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithTag(
+            "menu_snippets", useUnmergedTree = true
+        ).performClick()
 
+        composeTestRule.waitForIdle()
         Screengrab.screenshot("4")
     }
 }
