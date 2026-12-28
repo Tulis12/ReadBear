@@ -103,10 +103,10 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
 
-        val splashScreen = installSplashScreen()
-        splashScreen.setKeepOnScreenCondition {
-            !viewModel.isReady
-        }
+//        val splashScreen = installSplashScreen()
+//        splashScreen.setKeepOnScreenCondition {
+//            !viewModel.isReady
+//        }
 
         super.onCreate(savedInstanceState)
         handleIncomingIntent(intent)
