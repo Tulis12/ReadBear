@@ -1,2 +1,0 @@
-* Added Spanish to the app translated by Juliancho V.
-* Fixed releases and improved build quality
