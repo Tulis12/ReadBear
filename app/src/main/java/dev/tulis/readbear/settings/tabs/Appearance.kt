@@ -69,8 +69,9 @@ fun Appearance(
 ) {
     val languages = mapOf(
         Pair("en", "English"),
-        Pair("pl", "polski"),
-        Pair("ru", "Русский")
+        Pair("pl", "Polski (Polish)"),
+        Pair("ru", "Русский (Russian)"),
+        Pair("es", "Español (Spanish)")
     )
 
     val locale = LocalConfiguration.current.locales[0]

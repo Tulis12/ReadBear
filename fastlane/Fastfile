@@ -3,6 +3,31 @@
 default_platform(:android)
 
 platform :android do
+  lane :draft_release do
+    build_android_app(
+      task: 'bundle',
+      build_type: 'Release',
+      flavor: 'play',
+      properties: {
+        'signReleasePlay' => ''
+      }
+    )
+
+    supply(
+      package_name: 'dev.tulis.readbear',
+      json_key: ENV.fetch('JSON_KEY', 'google_play_key.json'),
+      aab: 'app/build/outputs/bundle/playRelease/app-play-release.aab',
+      track: 'production',
+      release_status: 'draft',
+
+      skip_upload_apk: true,
+      skip_upload_metadata: false,
+      skip_upload_images: true,
+      skip_upload_screenshots: true,
+      skip_upload_changelogs: true
+    )
+  end
+
   lane :sync_metadata do
     track = ENV.fetch('PLAY_TRACK', 'alpha')
     key = ENV.fetch('JSON_KEY', 'google_play_key.json')
