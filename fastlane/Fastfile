@@ -43,6 +43,20 @@ platform :android do
 
     screengrab
 
-    sh('.github/scripts/.venv/bin/python3 .github/scripts/process_screenshots.py')
+    sh(
+      "#{File.expand_path('../.github/scripts/.venv/bin/python3', __dir__)} " \
+      "#{File.expand_path('../.github/scripts/compress_screenshots.py', __dir__)}",
+      chdir: File.expand_path('..', __dir__),
+      print_command: true,
+      print_command_output: true
+    )
+
+    sh(
+      "#{File.expand_path('../.github/scripts/.venv/bin/python3', __dir__)} " \
+      "#{File.expand_path('../.github/scripts/merge_play.py', __dir__)}",
+      chdir: File.expand_path('..', __dir__),
+      print_command: true,
+      print_command_output: true
+    )
   end
 end
