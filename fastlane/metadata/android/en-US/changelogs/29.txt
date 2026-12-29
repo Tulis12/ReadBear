@@ -1,0 +1,3 @@
+* Added multiple sort options
+* Made the custom order button more intuitive
+* Added crash logs and suggestion to send them
