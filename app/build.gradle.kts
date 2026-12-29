@@ -107,6 +107,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.material3)
     androidTestImplementation("tools.fastlane:screengrab:2.1.1")
     androidTestImplementation("androidx.test:rules:1.6.1")
 
@@ -185,4 +186,7 @@ dependencies {
     implementation("io.github.tulis12:reorderable:3.2.1-tulis.1")
 
     implementation("me.rmyhal.contentment:contentment:2.1.0")
+
+
+    implementation("com.github.FunkyMuse:Crashy:1.2.0")
 }
