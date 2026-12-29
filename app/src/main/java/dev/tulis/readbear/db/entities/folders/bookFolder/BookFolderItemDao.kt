@@ -4,8 +4,11 @@ import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
+import androidx.room.RawQuery
 import androidx.room.Transaction
 import androidx.room.Update
+import androidx.sqlite.db.SupportSQLiteQuery
+import dev.tulis.readbear.db.entities.books.Book
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -41,6 +44,9 @@ interface BookFolderItemDao {
 
     @Query("SELECT * FROM BookFolderItem WHERE parentId IS :parentId ORDER BY positionIndex ASC")
     fun getAllWithParentId(parentId: Long?): Flow<List<BookFolderItem>>
+
+    @RawQuery(observedEntities = [BookFolderItem::class, Book::class])
+    fun getAllWithParentId(query: SupportSQLiteQuery): Flow<List<BookFolderItem>>
 
     @Query("SELECT * FROM BookFolderItem WHERE id = :id")
     suspend fun get(id: Long): BookFolderItem

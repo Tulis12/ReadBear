@@ -40,6 +40,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import com.crazylegend.crashyreporter.CrashyReporter
 import dagger.hilt.android.AndroidEntryPoint
 import dev.tulis.readbear.db.FileMigrations
 import dev.tulis.readbear.db.Settings
@@ -56,6 +57,7 @@ import dev.tulis.readbear.ui.theme.customThemes.sunflower.SunflowerTheme
 import dev.tulis.readbear.ui.theme.customThemes.teal.TealTheme
 import dev.tulis.readbear.ui.theme.darkScheme
 import dev.tulis.readbear.ui.theme.lightScheme
+import kotlinx.coroutines.delay
 
 
 val themes = arrayOf(

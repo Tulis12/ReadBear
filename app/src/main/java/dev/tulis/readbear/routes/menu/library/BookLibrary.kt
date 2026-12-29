@@ -55,10 +55,13 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import dev.tulis.readbear.AppViewModel
 import dev.tulis.readbear.R
 import dev.tulis.readbear.db.Settings
+import dev.tulis.readbear.db.entities.folders.bookFolder.BookFolderItem
 import dev.tulis.readbear.db.entities.folders.bookFolder.BookFolderItemType
 import dev.tulis.readbear.routes.menu.LibraryViewModel
 import dev.tulis.readbear.routes.menu.MenuState
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyGridState
@@ -122,11 +125,19 @@ fun BookLibrary(
         var lastHoveredFolderItemId by remember { mutableStateOf<Long?>(null) }
         var hoverEndedAt by remember { mutableLongStateOf(0L) }
 
-        val itemsFlow by viewModel
-            .getItemsWithParentId(parentId)
-            .collectAsState(initial = null)
+        val itemsFlow = remember(
+            parentId,
+            settings.sortingType,
+            settings.sortingOption
+        ) {
+            viewModel.getItemsWithParentId(
+                parentId,
+                settings.sortingType,
+                settings.sortingOption
+            )
+        }
 
-        val dbItems = itemsFlow ?: return@Crossfade
+        val dbItems = itemsFlow.collectAsState(initial = null).value ?: return@Crossfade
 
         Crossfade(
             dbItems.isEmpty()
@@ -137,13 +148,17 @@ fun BookLibrary(
             }
 
             val items = remember { dbItems.toMutableStateList() }
+            val lazyGridState = rememberLazyGridState()
 
             LaunchedEffect(dbItems) {
+                val firstVisible = lazyGridState.firstVisibleItemIndex
+                val scrollOffset = lazyGridState.firstVisibleItemScrollOffset
+
                 items.clear()
                 items.addAll(dbItems)
-            }
 
-            val lazyGridState = rememberLazyGridState()
+                lazyGridState.scrollToItem(firstVisible, scrollOffset)
+            }
 
             val reorderableLazyGridState =
                 rememberReorderableLazyGridState(

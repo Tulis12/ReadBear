@@ -12,6 +12,7 @@ import android.provider.OpenableColumns
 import androidx.core.graphics.createBitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.sqlite.db.SimpleSQLiteQuery
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.tulis.readbear.db.entities.books.Book
 import dev.tulis.readbear.db.entities.books.BookRepository
@@ -35,6 +36,8 @@ import dev.tulis.readbear.db.entities.pdfs.PdfDao
 import dev.tulis.readbear.db.entities.pdfs.bookmarks.PdfBookmark
 import dev.tulis.readbear.db.entities.pdfs.bookmarks.PdfBookmarkDao
 import dev.tulis.readbear.renderEpubCover
+import dev.tulis.readbear.routes.menu.library.actions.SortingOption
+import dev.tulis.readbear.routes.menu.library.actions.SortingType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
@@ -81,8 +84,49 @@ class LibraryViewModel @Inject constructor (
         )
 
 
-    fun getItemsWithParentId(parentId: Long?): Flow<List<BookFolderItem>> {
+    fun getItemsWithParentId(
+        parentId: Long?
+    ): Flow<List<BookFolderItem>> {
         return bookFolderItemDao.getAllWithParentId(parentId)
+    }
+
+    fun getItemsWithParentId(
+        parentId: Long?,
+        sortingType: SortingType,
+        sortingOption: SortingOption
+    ): Flow<List<BookFolderItem>> {
+        val sortingOrder = if(sortingOption == SortingOption.DESCENDING) {
+            "DESC"
+        } else "ASC"
+
+        if(sortingType == SortingType.CUSTOM) {
+            return bookFolderItemDao.getAllWithParentId(parentId)
+        }
+
+        val sortColumn = when(sortingType) {
+            SortingType.READING_TIME -> "readingTime"
+            SortingType.TITLE -> "title"
+            SortingType.AUTHOR -> "author"
+            SortingType.READING_PROGRESS -> "progress / CAST(book.totalProgress AS REAL)"
+            SortingType.LAST_READ -> "lastReadAt"
+            SortingType.LAST_ADDED -> "createdAt"
+        }
+
+        val query = SimpleSQLiteQuery(
+            """
+                SELECT *
+                FROM BookFolderItem AS item
+                LEFT JOIN Book AS book ON
+                    item.type = 'Book' AND item.id = book.folderItemId
+                WHERE item.parentId IS :parentId
+                ORDER BY
+                    CASE WHEN item.type = 'Folder' THEN 1 ELSE 0 END ASC,
+                    (book.$sortColumn) COLLATE NOCASE $sortingOrder
+            """.trimIndent(),
+            arrayOf(parentId)
+        )
+
+        return bookFolderItemDao.getAllWithParentId(query)
     }
 
     fun getBookById(bookId: Long): Flow<Book?> {

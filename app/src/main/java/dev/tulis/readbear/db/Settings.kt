@@ -5,6 +5,8 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import dev.tulis.readbear.routes.menu.library.actions.SortingOption
+import dev.tulis.readbear.routes.menu.library.actions.SortingType
 import dev.tulis.readbear.settings.AlreadyReadOption
 import dev.tulis.readbear.settings.PdfReadingLayout
 import dev.tulis.readbear.settings.TooLongTextOption
@@ -27,6 +29,9 @@ object Settings {
         val THEME_TYPE = stringPreferencesKey("themeType")
         val THEME = stringPreferencesKey("theme")
         val ALLOW_REVERSING_PROGRESS = stringPreferencesKey("allowReversingProgress")
+        val SEND_BUG_REPORTS = stringPreferencesKey("showBugReportsInfo")
+        val SORTING_TYPE = stringPreferencesKey("sortingType")
+        val SORTING_OPTION = stringPreferencesKey("sortingOption")
     }
 
     fun getThemeMode(context: Context): Flow<ThemeType> {
@@ -72,7 +77,19 @@ object Settings {
                 theme = preferences[SettingsKeys.THEME] ?: "Bear",
                 allowReversingProgress = if(preferences[SettingsKeys.ALLOW_REVERSING_PROGRESS] == null) true else {
                     preferences[SettingsKeys.ALLOW_REVERSING_PROGRESS].toBoolean()
-                }
+                },
+                proposeSendingBugReports = if(preferences[SettingsKeys.SEND_BUG_REPORTS] == null) true else {
+                    preferences[SettingsKeys.SEND_BUG_REPORTS].toBoolean()
+                },
+
+                sortingType = SortingType.valueOf(
+                    preferences[SettingsKeys.SORTING_TYPE]
+                        ?: "TITLE"
+                ),
+                sortingOption = SortingOption.valueOf(
+                    preferences[SettingsKeys.SORTING_OPTION]
+                        ?: "DESCENDING"
+                ),
             )
         }
     }
@@ -86,6 +103,10 @@ object Settings {
         val pdfReadingLayout: PdfReadingLayout,
         val themeType: ThemeType,
         val theme: String,
-        val allowReversingProgress: Boolean
+        val allowReversingProgress: Boolean,
+        val proposeSendingBugReports: Boolean,
+
+        val sortingType: SortingType,
+        val sortingOption: SortingOption
     )
 }

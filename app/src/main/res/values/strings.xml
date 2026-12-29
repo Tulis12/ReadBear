@@ -137,4 +137,22 @@
     <string name="reorder">Reorder</string>
     <string name="website">Website</string>
     <string name="issues">Issues</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="bug_report">Crash detected</string>
+    <string name="bug_report_content">The app recently crashed and the error log has been saved, please send it to help contribute to the app.</string>
+    <string name="bug_report_proceed">Send</string>
+    <string name="never_again">Never again</string>
+    <string name="bug_report_send">Please choose the way to send the logs.</string>
+    <string name="thanks_for_bug_report">Thanks for submitting the bug report!</string>
+    <string name="sort">Sort</string>
+    <string name="sort_by_title">Title</string>
+    <string name="sort_by_author">Author</string>
+    <string name="sort_by_reading_progress">Reading progress</string>
+    <string name="sort_by_reading_time">Reading time</string>
+    <string name="sort_by_recently_read">Recently read</string>
+    <string name="sort_by_custom">Custom</string>
+    <string name="sort_descending">Descending</string>
+    <string name="sort_ascending">Ascending</string>
+    <string name="click_again_to_finish_reodering">Click the sort button again to finish reordering</string>
+    <string name="sort_by_recently_added">Recently added</string>
 </resources>

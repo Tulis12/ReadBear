@@ -26,6 +26,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -36,8 +37,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.crazylegend.crashyreporter.CrashyReporter
 import dev.tulis.readbear.AppViewModel
 import dev.tulis.readbear.R
+import dev.tulis.readbear.db.Settings
 import dev.tulis.readbear.routes.menu.library.BookLibraryMenu
 import dev.tulis.readbear.routes.menu.library.rememberReorderState
 import dev.tulis.readbear.routes.menu.snippets.SnippetsLibrary
@@ -191,13 +194,15 @@ fun Menu(
                 val padding = PaddingValues(
                     top = suggestedPadding.calculateTopPadding() + 3.dp,
                     start = 3.dp,
-                    end= 3.dp,
+                    end = 3.dp,
                     bottom = 0.dp
                 )
 
                 when (targetRoute) {
                     MenuRoute.BOOK_LIBRARY -> {
-                        menuState.resetNavigation()
+                        LaunchedEffect(Unit) {
+                            menuState.resetNavigation()
+                        }
 
                         BookLibraryMenu(
                             appViewModel = appViewModel,
@@ -211,7 +216,7 @@ fun Menu(
                             onFolderDetails = onFolderDetails,
                             onEditFolder = onEditFolder,
 
-                            padding = padding,
+                            padding = padding
                         )
                     }
 
