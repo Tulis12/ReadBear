@@ -26,6 +26,6 @@ data class Snippet(
     var description: String? = null,
     var path: String,
     var bookId: Long,
-    var progress: Long,
+    var progress: Int?,
     val createdAt: Instant = Clock.System.now()
 )

@@ -9,40 +9,64 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.hilt.navigation.compose.hiltViewModel
 import dev.nucleusframework.pdfium.PdfPage
 import dev.nucleusframework.pdfium.PdfReaderState
-import dev.tulis.readbear.db.Settings
+import dev.tulis.readbear.routes.reader.common.ReaderState
 import dev.tulis.readbear.settings.PdfReadingLayout
-import dev.tulis.readbear.utils.readingClock
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import kotlin.math.ceil
 
 @Composable
 fun PagerReader(
-    settings: Settings.SettingsState,
     reader: PdfReaderState,
-    pdfState: PdfState,
-    viewModel: PdfReaderViewModel = hiltViewModel()
+    readerState: ReaderState,
+    pdfState: PdfState
 ) {
-    var count = pdfState.count
+    val count = remember(pdfState.count, pdfState.readingLayout, pdfState.splitPages) {
+        var result = pdfState.count
+
+        if (pdfState.readingLayout == PdfReadingLayout.SPREAD) {
+            result = ceil(result / 2f).toInt()
+        }
+
+        if (pdfState.splitPages) {
+            result *= 2
+        }
+
+        result
+    }
+
     val scope = rememberCoroutineScope()
 
-    if (pdfState.readingLayout == PdfReadingLayout.SPREAD) count = ceil(count / 2f).toInt()
-    if (pdfState.splitPages) count *= 2
     val pagerState = rememberPagerState(
-        initialPage = pdfState.pdfWithBookmark.bookmark.page,
+        initialPage = readerState.progress,
         pageCount = { count }
     )
 
-    val clock = readingClock(pdfState.book)
+    LaunchedEffect(pagerState.settledPage, count) {
+        snapshotFlow {
+            pagerState.settledPage to count
+        }
+            .distinctUntilChanged()
+            .collect { (settledPage, count) ->
+                if(count == 0) return@collect
+
+                readerState.updateProgress(
+                    readerState,
+                    settledPage,
+                    null,
+                    settledPage >= count - 1
+                )
+            }
+    }
 
     HorizontalPager(
         state = pagerState,
@@ -178,51 +202,5 @@ fun PagerReader(
 
             PdfReadingLayout.CONTINUOUS -> error("Impossible.")
         }
-    }
-
-    LaunchedEffect(pagerState.settledPage) {
-        snapshotFlow {
-            pagerState.settledPage
-        }
-            .distinctUntilChanged()
-            .collect { settledPage ->
-                val book = pdfState.book
-
-                pdfState.onChangeTopBarVisible(false)
-                if (pdfState.finished) return@collect
-
-                clock()
-
-                if (settledPage == book.totalProgress - 1) {
-                    pdfState.onChangeFinished(true)
-
-                    val bookmark = pdfState.pdfWithBookmark.bookmark
-                    bookmark.page = 0
-                    bookmark.pageOffset = 0
-
-                    viewModel.updateBookmark(bookmark)
-
-                    book.progress = 0
-                    book.readAlready++
-                    viewModel.updateBook(book)
-                    return@collect
-                }
-
-                val bookmark = pdfState.pdfWithBookmark.bookmark
-
-                if (bookmark.page >= settledPage && !settings.allowReversingProgress) {
-                    return@collect
-                }
-
-                bookmark.page = settledPage
-                bookmark.pageOffset = 0
-                viewModel.updateBookmark(bookmark)
-
-                book.progress = if (pdfState.readingLayout == PdfReadingLayout.SPREAD) {
-                    settledPage * 2
-                } else settledPage
-
-                viewModel.updateBook(book)
-            }
     }
 }

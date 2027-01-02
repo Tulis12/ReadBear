@@ -1,7 +1,6 @@
 package dev.tulis.readbear.routes.menu.library.actions
 
 import android.widget.Toast
-import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -51,7 +50,6 @@ import dev.tulis.readbear.routes.menu.library.ReorderState
 import dev.tulis.readbear.routes.menu.library.SelectionState
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlin.math.exp
 import kotlin.time.Duration.Companion.milliseconds
 
 @Composable

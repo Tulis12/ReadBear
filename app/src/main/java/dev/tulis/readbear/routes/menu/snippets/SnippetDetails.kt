@@ -5,7 +5,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.Crossfade
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.fadeIn
@@ -13,6 +12,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,13 +21,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
-import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -42,8 +40,13 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TooltipAnchorPosition
+import androidx.compose.material3.TooltipBox
+import androidx.compose.material3.TooltipDefaults
+import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -65,12 +68,16 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import coil3.compose.AsyncImage
 import dev.tulis.readbear.R
+import dev.tulis.readbear.db.entities.books.BookType
 import dev.tulis.readbear.routes.menu.MenuState
 import dev.tulis.readbear.routes.menu.snippets.utils.SnippetViewModel
 import dev.tulis.readbear.routes.menu.snippets.utils.rememberSnippetEditState
 import dev.tulis.readbear.utils.InfoRow
 import dev.tulis.readbear.utils.formatDate
 import dev.tulis.readbear.utils.normalizeName
+import kotlinx.coroutines.launch
+import me.saket.telephoto.zoomable.rememberZoomablePeekOverlayState
+import me.saket.telephoto.zoomable.zoomablePeekOverlay
 import net.engawapg.lib.zoomable.ExperimentalZoomableApi
 import net.engawapg.lib.zoomable.rememberZoomState
 import net.engawapg.lib.zoomable.zoomable
@@ -81,7 +88,8 @@ fun SnippetDetails(
     viewModel: SnippetViewModel = hiltViewModel(),
     menuState: MenuState,
     snippetId: Long,
-    onPopBack: () -> Unit
+    onPopBack: () -> Unit,
+    openBookOnProgress: (Long, Int) -> Unit
 ) {
     val snippetWithBookFlow by viewModel.getSnippetWithBookById(snippetId).collectAsState(null)
     val snippetWithBook = snippetWithBookFlow ?: return
@@ -137,9 +145,7 @@ fun SnippetDetails(
                     .padding(bottom = 5.dp)
                     .fillMaxWidth(0.75f)
                     .heightIn(max = 400.dp)
-                    .clickable {
-                        zoomedPhoto = true
-                    },
+                    .zoomablePeekOverlay(rememberZoomablePeekOverlayState()),
                 contentScale = ContentScale.Fit
             )
 
@@ -262,10 +268,16 @@ fun SnippetDetails(
                                 )
                             }
 
-//                            InfoRow( // TODO()
-//                                stringResource(R.string.source),
-//                                snippet.progress.toString()
-//                            )
+                            snippet.progress?.let {
+                                InfoRow(
+                                    when(book.type) {
+                                        BookType.Pdf -> stringResource(R.string.page)
+                                        BookType.Comic -> stringResource(R.string.panel)
+                                        BookType.Epub -> stringResource(R.string.chapter)
+                                    },
+                                    it.toString()
+                                )
+                            }
 
                             InfoRow(
                                 stringResource(R.string.created_on),
@@ -286,10 +298,42 @@ fun SnippetDetails(
                                 Text(stringResource(R.string.save_as_file))
                             }
 
-                            Button(enabled = false, onClick = {
-                                TODO()
-                            }) {
-                                Text(stringResource(R.string.show_source))
+                            val scope = rememberCoroutineScope()
+                            val tooltipState = rememberTooltipState()
+
+                            TooltipBox (
+                                state = tooltipState,
+                                positionProvider = TooltipDefaults.rememberTooltipPositionProvider(
+                                    TooltipAnchorPosition.Above
+                                ),
+                                tooltip = {
+                                    PlainTooltip {
+                                        Text(stringResource(R.string.source_not_avaliable))
+                                    }
+                                }
+                            ) {
+                                Box {
+                                    Button(enabled = snippet.progress != null, onClick = {
+                                        openBookOnProgress(book.id, snippet.progress!!)
+                                    }) {
+                                        Text(stringResource(R.string.show_source))
+                                    }
+
+                                    if (snippet.progress == null) {
+                                        Box(
+                                            Modifier
+                                                .matchParentSize()
+                                                .clickable(
+                                                    interactionSource = remember { MutableInteractionSource() },
+                                                    indication = null
+                                                ) {
+                                                    scope.launch {
+                                                        tooltipState.show()
+                                                    }
+                                                }
+                                        )
+                                    }
+                                }
                             }
                         }
                     }

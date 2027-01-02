@@ -2,7 +2,6 @@ package dev.tulis.readbear.db.relations
 
 import androidx.room.Embedded
 import androidx.room.Relation
-import dev.tulis.readbear.db.entities.comics.pages.ComicPage
 import dev.tulis.readbear.db.entities.folders.bookFolder.BookFolder
 import dev.tulis.readbear.db.entities.folders.bookFolder.BookFolderItem
 

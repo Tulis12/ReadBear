@@ -1,8 +1,8 @@
 package dev.tulis.readbear.ui.theme.customThemes.catppuccin
 
-import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
+import androidx.compose.ui.graphics.Color
 
 object Catppuccin {
     data class CatppuccinPalette(

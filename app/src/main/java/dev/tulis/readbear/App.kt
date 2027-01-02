@@ -12,16 +12,12 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import dev.tulis.readbear.db.entities.books.Book
-import dev.tulis.readbear.db.entities.books.BookType
 import dev.tulis.readbear.routes.Route
 import dev.tulis.readbear.routes.edit.EditBookDetails
 import dev.tulis.readbear.routes.info.BookDetails
 import dev.tulis.readbear.routes.menu.Menu
-import dev.tulis.readbear.routes.reader.comic.WebtoonReader
-import dev.tulis.readbear.routes.reader.epub.EpubReader
+import dev.tulis.readbear.routes.reader.common.Readers
 import dev.tulis.readbear.routes.reader.epub.CreateEpubCover
-import dev.tulis.readbear.routes.reader.pdf.PdfReader
-import kotlinx.coroutines.launch
 import java.io.FileInputStream
 import java.util.UUID
 
@@ -53,29 +49,7 @@ fun App(
             Menu(
                 appViewModel = viewModel,
                 onOpenBook = {
-                    scope.launch {
-                        val book = viewModel.getBook(it)
-
-                        when(book.type) {
-                            BookType.Comic -> {
-                                navController.navigate(Route.ComicReader(
-                                    viewModel.getComicByBookId(it).id
-                                ))
-                            }
-
-                            BookType.Pdf -> {
-                                navController.navigate(Route.PdfReader(
-                                    viewModel.getPdfByBookId(it).id
-                                ))
-                            }
-
-                            BookType.Epub -> {
-                                navController.navigate(Route.EpubReader(
-                                    viewModel.getEpubByBookId(it).id
-                                ))
-                            }
-                        }
-                    }
+                    navController.navigate(Route.Reader(it))
                 },
                 onEditBook = {
                     navController.navigate(Route.EditBookDetails(it))
@@ -89,39 +63,22 @@ fun App(
                 },
                 onFolderDetails = {
                     navController.navigate(Route.FolderDetails(it))
+                },
+                onOpenBookOnProgress = { bookId, progress ->
+                    navController.navigate(Route.Reader(bookId, progress))
                 }
             )
         }
 
+        composable<Route.Reader> { entry ->
+            val args = entry.toRoute<Route.Reader>()
 
-
-        composable<Route.ComicReader> { entry ->
-            val args = entry.toRoute<Route.ComicReader>()
-
-            WebtoonReader(
-                comicId = args.comicId,
+            Readers(
+                bookId = args.bookId,
+                openAtProgress = args.progress,
                 returnToMenu = ::goBack
             )
         }
-
-        composable<Route.PdfReader> { entry ->
-            val args = entry.toRoute<Route.PdfReader>()
-
-            PdfReader(
-                pdfId = args.pdfId,
-                returnToMenu = ::goBack
-            )
-        }
-
-        composable<Route.EpubReader> { entry ->
-            val args = entry.toRoute<Route.EpubReader>()
-
-            EpubReader(
-                epubId = args.epubId,
-                returnToMenu = ::goBack
-            )
-        }
-
 
 
         composable<Route.BookDetails> { entry ->

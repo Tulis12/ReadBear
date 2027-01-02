@@ -189,4 +189,7 @@ dependencies {
 
 
     implementation("com.github.FunkyMuse:Crashy:1.2.0")
+
+    implementation("me.saket.telephoto:zoomable:0.19.0")
+    implementation("me.saket.telephoto:zoomable-peek-overlay:0.19.0")
 }

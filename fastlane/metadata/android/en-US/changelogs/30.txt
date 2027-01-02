@@ -1,0 +1,7 @@
+* Rewrite of PDF and CBZ readers, updates to EPUB: removed a bunch of duplicated code, one common UI
+* Fixed scrolling fast on library page teleported to the top
+* Added "Comic" tab in settings with options of reading layout for CBZs
+* Added show source in snippets (opens up the progress of the book)
+* Updated "Comic" and "PDF" tabs have now animations that show how the layout look
+* A bunch of UI fixes (links, paddings, flickers)
+* Deleted unnecessary database tables (merged into Books)

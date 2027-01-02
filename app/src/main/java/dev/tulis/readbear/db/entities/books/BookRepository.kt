@@ -2,7 +2,6 @@ package dev.tulis.readbear.db.entities.books
 
 import jakarta.inject.Inject
 import kotlinx.coroutines.flow.Flow
-import java.io.File
 
 class BookRepository @Inject constructor(
     private val dao: BookDao
@@ -36,10 +35,6 @@ class BookRepository @Inject constructor(
 
     fun getBookFlow(bookId: Long): Flow<Book> {
         return dao.getBookFlow(bookId)
-    }
-
-    fun synchronizeDeletedPaths() {
-//        filesDir TODO()
     }
 
     fun getBookByItemId(itemId: Long): Flow<Book?> {

@@ -37,10 +37,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.crazylegend.crashyreporter.CrashyReporter
 import dev.tulis.readbear.AppViewModel
 import dev.tulis.readbear.R
-import dev.tulis.readbear.db.Settings
 import dev.tulis.readbear.routes.menu.library.BookLibraryMenu
 import dev.tulis.readbear.routes.menu.library.rememberReorderState
 import dev.tulis.readbear.routes.menu.snippets.SnippetsLibrary
@@ -52,6 +50,8 @@ fun Menu(
     onOpenBook: (Long) -> Unit,
     onEditBook: (Long) -> Unit,
     onBookDetails: (Long) -> Unit,
+
+    onOpenBookOnProgress: (Long, Int) -> Unit,
 
     onEditFolder: (Long) -> Unit,
     onFolderDetails: (Long) -> Unit,
@@ -223,7 +223,8 @@ fun Menu(
                     MenuRoute.SNIPPETS -> {
                         SnippetsLibrary(
                             menuState = menuState,
-                            padding = padding
+                            padding = padding,
+                            onOpenBookOnProgress = onOpenBookOnProgress
                         )
                     }
                 }

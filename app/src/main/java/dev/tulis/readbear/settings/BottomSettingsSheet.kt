@@ -30,15 +30,15 @@ import dev.tulis.readbear.settings.composables.Models
 import dev.tulis.readbear.settings.tabs.AppInfo
 import dev.tulis.readbear.settings.tabs.Appearance
 import dev.tulis.readbear.settings.tabs.BookmarkSettings
+import dev.tulis.readbear.settings.tabs.ComicReaderSettings
 import dev.tulis.readbear.settings.tabs.LibrarySettings
 import dev.tulis.readbear.settings.tabs.PdfReaderSettings
 import kotlinx.coroutines.launch
 
-val models = Models()
-
 enum class BottomSettingsSheetTab {
     LIBRARY,
     PDF,
+    COMIC,
     BOOKMARKS,
     APPEARANCE,
     ABOUT
@@ -52,6 +52,8 @@ fun BottomSettingsSheet(
     additionalContext: AdditionalSettingsContext? = null,
     onHide: () -> Unit
 ) {
+    val models = remember { Models() }
+
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
 
@@ -64,6 +66,7 @@ fun BottomSettingsSheet(
     var progressEnabled by remember { mutableStateOf(settings.progressEnabled) }
     var timeClockEnabled by remember { mutableStateOf(settings.timeClockEnabled) }
     var pdfReadingLayout by remember { mutableStateOf(settings.pdfReadingLayout) }
+    var comicReadingLayout by remember { mutableStateOf(settings.comicReadingLayout) }
     var themeMode by remember { mutableStateOf(settings.themeType) }
     var theme by remember { mutableStateOf(settings.theme) }
     var allowReversingProgress by remember { mutableStateOf(settings.allowReversingProgress) }
@@ -79,6 +82,7 @@ fun BottomSettingsSheet(
                 settings[Settings.SettingsKeys.TIME_CLOCK_ENABLED] = timeClockEnabled
 
                 settings[Settings.SettingsKeys.PDF_LAYOUT] = pdfReadingLayout.name
+                settings[Settings.SettingsKeys.COMIC_LAYOUT] = comicReadingLayout.name
 
                 settings[Settings.SettingsKeys.THEME_TYPE] = themeMode.name
                 settings[Settings.SettingsKeys.THEME] = theme
@@ -95,6 +99,7 @@ fun BottomSettingsSheet(
         progressEnabled,
         timeClockEnabled,
         pdfReadingLayout,
+        comicReadingLayout,
         themeMode,
         theme,
         allowReversingProgress
@@ -116,6 +121,7 @@ fun BottomSettingsSheet(
         val tabs = mapOf(
             BottomSettingsSheetTab.LIBRARY to stringResource(R.string.library_settings),
             BottomSettingsSheetTab.PDF to stringResource(R.string.pdf),
+            BottomSettingsSheetTab.COMIC to stringResource(R.string.comic),
             BottomSettingsSheetTab.BOOKMARKS to stringResource(R.string.bookmarks),
             BottomSettingsSheetTab.APPEARANCE to stringResource(R.string.appearance),
             BottomSettingsSheetTab.ABOUT to stringResource(R.string.info),
@@ -175,6 +181,14 @@ fun BottomSettingsSheet(
                     models = models
                 )
 
+                BottomSettingsSheetTab.COMIC -> ComicReaderSettings(
+                    comicReadingLayout = comicReadingLayout,
+                    onChangeComicReadingLayout = {
+                        comicReadingLayout = it
+                    },
+                    models = models
+                )
+
                 BottomSettingsSheetTab.BOOKMARKS -> BookmarkSettings(allowReversingProgress) {
                     allowReversingProgress = it
                 }
@@ -199,7 +213,7 @@ fun BottomSettingsSheet(
 open class AdditionalSettingsContext {}
 
 data class PdfSettingsContext(
-    var pdfId: Long
+    var bookId: Long
 ) : AdditionalSettingsContext()
 
 enum class TooLongTextOption {
@@ -215,5 +229,10 @@ enum class AlreadyReadOption {
 enum class PdfReadingLayout {
     CONTINUOUS,
     SPREAD,
+    PAGED
+}
+
+enum class ComicReadingLayout {
+    CONTINUOUS,
     PAGED
 }

@@ -4,9 +4,7 @@ import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
-import androidx.room.Transaction
 import androidx.room.Update
-import dev.tulis.readbear.db.relations.PdfWithBookmark
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -32,7 +30,6 @@ interface PdfDao {
     @Query("SELECT * FROM Pdf WHERE bookId = :bookId")
     suspend fun getPdfByBookId(bookId: Long): Pdf
 
-    @Transaction
-    @Query("SELECT * FROM Pdf WHERE id = :pdfId")
-    fun getPdfWithBookmark(pdfId: Long): Flow<PdfWithBookmark>
+    @Query("SELECT * FROM Pdf WHERE bookId = :bookId")
+    fun getFlowPdfByBookId(bookId: Long): Flow<Pdf>
 }

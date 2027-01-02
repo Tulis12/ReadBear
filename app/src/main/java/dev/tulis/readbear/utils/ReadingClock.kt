@@ -3,12 +3,12 @@ package dev.tulis.readbear.utils
 import androidx.compose.runtime.Composable
 import androidx.hilt.navigation.compose.hiltViewModel
 import dev.tulis.readbear.db.entities.books.Book
-import dev.tulis.readbear.routes.reader.pdf.PdfReaderViewModel
+import dev.tulis.readbear.routes.reader.common.ReaderViewModel
 
 @Composable
 fun readingClock(
     book: Book,
-    viewModel: PdfReaderViewModel = hiltViewModel()
+    viewModel: ReaderViewModel = hiltViewModel()
 ): () -> Unit {
     var lastReadingTime = System.currentTimeMillis()
 

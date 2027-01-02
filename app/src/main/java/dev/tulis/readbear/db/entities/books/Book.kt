@@ -32,8 +32,11 @@ data class Book(
     var cover: String = "",
     var type: BookType,
     var readingTime: Long = 0,
+
     var progress: Int = 0,
+    var additionalProgress: Int? = null,
     var totalProgress: Int = 0,
+
     var readAlready: Int = 0,
     var folderItemId: Long,
     var lastReadAt: Instant? = null,

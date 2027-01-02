@@ -10,20 +10,13 @@ sealed interface Route {
     @Serializable
     data object Settings : Route
 
-    @Serializable
-    data class ComicReader(
-        val comicId: Long
-    ) : Route
 
     @Serializable
-    data class PdfReader(
-        val pdfId: Long
+    data class Reader(
+        val bookId: Long,
+        val progress: Int? = null
     ) : Route
 
-    @Serializable
-    data class EpubReader(
-        val epubId: Long
-    ) : Route
 
     @Serializable
     data class BookDetails(

@@ -2,6 +2,8 @@ package dev.tulis.readbear.settings.tabs
 
 import android.content.Intent
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
@@ -61,7 +63,6 @@ import dev.tulis.readbear.settings.PdfSettingsContext
 import dev.tulis.readbear.settings.SettingsViewModel
 import dev.tulis.readbear.settings.composables.Models
 import dev.tulis.readbear.settings.composables.PdfLayout
-import dev.tulis.readbear.utils.sampleImages
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.seconds
@@ -76,12 +77,11 @@ fun PdfReaderSettings(
     models: Models
 ) {
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(16.dp)
+        modifier = Modifier.fillMaxWidth().padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         if(pdfSettingsContext != null) {
-            val pdf: Pdf? by viewModel.getPdfFlow(pdfSettingsContext.pdfId).collectAsState(null)
+            val pdf: Pdf? by viewModel.getPdfFlowByBookId(pdfSettingsContext.bookId).collectAsState(null)
 
             PdfLayout(
                 pdfReadingLayout = if(pdf == null || pdf?.splitPages != true) {
@@ -107,7 +107,7 @@ fun PdfReaderSettings(
 
 
         pdfSettingsContext?.let {
-            val pdf: Pdf? by viewModel.getPdfFlow(pdfSettingsContext.pdfId).collectAsState(null)
+            val pdf: Pdf? by viewModel.getPdfFlowByBookId(pdfSettingsContext.bookId).collectAsState(null)
 
             val savedPdf = pdf ?: return@let
             val scope = rememberCoroutineScope()
@@ -152,7 +152,7 @@ fun PdfReaderSettings(
                                 Button(onClick = {
                                     val intent = Intent(
                                         Intent.ACTION_VIEW,
-                                        "https://tulis12.github.io/readbear/split_pages".toUri()
+                                        "https://readbear.tulis.dev/split_pages".toUri()
                                     )
 
                                     context.startActivity(intent)
@@ -167,25 +167,16 @@ fun PdfReaderSettings(
                             ) {
                                 Text(stringResource(R.string.split_pages_tooltip), textAlign = TextAlign.Justify)
 
-                                val example1 = remember {
-                                    sampleImages.random()
-                                }
-
-                                val example2 = remember {
-                                    sampleImages.filter { it != example1 }.random()
-                                }
-
                                 Row(
                                     modifier = Modifier.height(IntrinsicSize.Min),
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(5.dp, Alignment.CenterHorizontally)
                                 ) {
                                     Row(
-                                        modifier = Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(Color.White),
-                                        horizontalArrangement = Arrangement.spacedBy(2.dp)
+                                        modifier = Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(Color.White)
                                     ) {
                                         AsyncImage(
-                                            model = example1,
+                                            model = models.model3,
                                             contentDescription = null,
                                             modifier = Modifier
                                                 .weight(1f)
@@ -198,7 +189,7 @@ fun PdfReaderSettings(
                                         )
 
                                         AsyncImage(
-                                            model = example2,
+                                            model = models.model4,
                                             contentDescription = null,
                                             modifier = Modifier
                                                 .weight(1f)
@@ -216,9 +207,11 @@ fun PdfReaderSettings(
                                     var page by remember { mutableIntStateOf(0) }
 
                                     LaunchedEffect(Unit) {
+                                        delay(0.5.seconds)
+
                                         while(true) {
-                                            delay(3.seconds)
                                             page = if(page == 0) 1 else 0
+                                            delay(2.seconds)
                                         }
                                     }
 
@@ -228,33 +221,27 @@ fun PdfReaderSettings(
                                             .fillMaxHeight()
                                     ) {
                                         AnimatedContent(
+                                            modifier = Modifier
+                                                .clip(RoundedCornerShape(10.dp)),
                                             targetState = page,
                                             transitionSpec = {
-                                                slideInHorizontally { width -> width } togetherWith
-                                                        slideOutHorizontally { width -> -width }
-                                            },
-                                            label = "page"
-                                        ) { targetPage ->
-                                            when (targetPage) {
-                                                0 -> AsyncImage(
-                                                    model = example1,
-                                                    contentDescription = null,
-                                                    modifier = Modifier
-                                                        .fillMaxWidth(0.5f)
-                                                        .aspectRatio(2f / 3f)
-                                                        .clip(RoundedCornerShape(10.dp)),
-                                                    contentScale = ContentScale.Crop
-                                                )
-                                                1 -> AsyncImage(
-                                                    model = example2,
-                                                    contentDescription = null,
-                                                    modifier = Modifier
-                                                        .fillMaxWidth(0.5f)
-                                                        .aspectRatio(2f / 3f)
-                                                        .clip(RoundedCornerShape(10.dp)),
-                                                    contentScale = ContentScale.Crop
+                                                slideInHorizontally(
+                                                    animationSpec = tween(900, easing = FastOutSlowInEasing),
+                                                    initialOffsetX = { it }
+                                                ) togetherWith slideOutHorizontally(
+                                                    animationSpec = tween(900, easing = FastOutSlowInEasing),
+                                                    targetOffsetX = { -it }
                                                 )
                                             }
+                                        ) { targetPage ->
+                                            AsyncImage(
+                                                model = if (targetPage == 0) models.model3 else models.model4,
+                                                contentDescription = null,
+                                                modifier = Modifier
+                                                    .fillMaxWidth(0.5f)
+                                                    .aspectRatio(2f / 3f),
+                                                contentScale = ContentScale.Crop
+                                            )
                                         }
                                     }
                                 }

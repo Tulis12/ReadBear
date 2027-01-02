@@ -56,7 +56,8 @@ import dev.tulis.readbear.utils.shortTitle
 fun SnippetsLibrary(
     viewModel: SnippetViewModel = hiltViewModel(),
     menuState: MenuState,
-    padding: PaddingValues
+    padding: PaddingValues,
+    onOpenBookOnProgress: (Long, Int) -> Unit
 ) {
     val snippets = viewModel.getSnippets().collectAsState(ArrayList()).value
 
@@ -122,8 +123,10 @@ fun SnippetsLibrary(
                 val title = cutText(shortTitle(book.title), 40)
 
                 val attrib = buildString {
-                    append("„").append(title).append("” ")
-                    append(stringResource(R.string.page_attrib, snippet.progress + 1))
+                    append("„").append(title).append("”")
+                    snippet.progress?.let {
+                        append(" " + stringResource(R.string.page_attrib, it + 1))
+                    }
                 }
 
                 Card(
@@ -170,9 +173,9 @@ fun SnippetsLibrary(
                     modifier = Modifier
                         .fillMaxSize().background(MaterialTheme.colorScheme.background)
                 ) {
-                    SnippetDetails(menuState = menuState, snippetId = clickedSnippetSaved) {
+                    SnippetDetails(menuState = menuState, snippetId = clickedSnippetSaved, onPopBack = {
                         clickedSnipped = null
-                    }
+                    }, openBookOnProgress = onOpenBookOnProgress)
                 }
 
             }

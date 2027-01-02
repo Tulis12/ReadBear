@@ -18,14 +18,10 @@ import dev.tulis.readbear.db.entities.books.Book
 import dev.tulis.readbear.db.entities.books.BookRepository
 import dev.tulis.readbear.db.entities.comics.Comic
 import dev.tulis.readbear.db.entities.comics.ComicDao
-import dev.tulis.readbear.db.entities.comics.bookmarks.ComicBookmark
-import dev.tulis.readbear.db.entities.comics.bookmarks.ComicBookmarkDao
 import dev.tulis.readbear.db.entities.comics.pages.ComicPage
 import dev.tulis.readbear.db.entities.comics.pages.ComicPageDao
 import dev.tulis.readbear.db.entities.epubs.Epub
 import dev.tulis.readbear.db.entities.epubs.EpubDao
-import dev.tulis.readbear.db.entities.epubs.bookmarks.EpubBookmark
-import dev.tulis.readbear.db.entities.epubs.bookmarks.EpubBookmarkDao
 import dev.tulis.readbear.db.entities.folders.bookFolder.BookFolder
 import dev.tulis.readbear.db.entities.folders.bookFolder.BookFolderDao
 import dev.tulis.readbear.db.entities.folders.bookFolder.BookFolderItem
@@ -33,8 +29,6 @@ import dev.tulis.readbear.db.entities.folders.bookFolder.BookFolderItemDao
 import dev.tulis.readbear.db.entities.folders.bookFolder.BookFolderItemType
 import dev.tulis.readbear.db.entities.pdfs.Pdf
 import dev.tulis.readbear.db.entities.pdfs.PdfDao
-import dev.tulis.readbear.db.entities.pdfs.bookmarks.PdfBookmark
-import dev.tulis.readbear.db.entities.pdfs.bookmarks.PdfBookmarkDao
 import dev.tulis.readbear.renderEpubCover
 import dev.tulis.readbear.routes.menu.library.actions.SortingOption
 import dev.tulis.readbear.routes.menu.library.actions.SortingType
@@ -59,11 +53,8 @@ class LibraryViewModel @Inject constructor (
     private val bookRepository: BookRepository,
     private val comicDao: ComicDao,
     private val comicPageDao: ComicPageDao,
-    private val comicBookmarkDao: ComicBookmarkDao,
     private val pdfDao: PdfDao,
-    private val pdfBookmarkDao: PdfBookmarkDao,
     private val epubDao: EpubDao,
-    private val epubBookmarkDao: EpubBookmarkDao,
     private val bookFolderItemDao: BookFolderItemDao,
     private val bookFolderDao: BookFolderDao,
     val booksDir: File
@@ -167,21 +158,6 @@ class LibraryViewModel @Inject constructor (
         return bookRepository.updateCover(id, cover)
     }
 
-    suspend fun createComicBookmark(comicId: Long) {
-        val bookmark = ComicBookmark(comicId = comicId)
-        comicBookmarkDao.insert(bookmark)
-    }
-
-    suspend fun createPdfBookmark(pdfId: Long) {
-        val bookmark = PdfBookmark(pdfId = pdfId)
-        pdfBookmarkDao.insert(bookmark)
-    }
-
-    suspend fun createEpubBookmark(epubId: Long) {
-        val bookmark = EpubBookmark(epubId = epubId)
-        epubBookmarkDao.insert(bookmark)
-    }
-
     suspend fun createEpubIndex(
         book: Book
     ) = withContext(Dispatchers.IO) {
@@ -215,8 +191,6 @@ class LibraryViewModel @Inject constructor (
 
         book.totalProgress = spine.spineReferences.count()
         updateBook(book)
-
-        createEpubBookmark(epub.id)
     }
 
     suspend fun createPdfIndex(
@@ -287,8 +261,6 @@ class LibraryViewModel @Inject constructor (
         book.cover = cover
         book.totalProgress = doc.pages.count()
         updateBook(book)
-
-        createPdfBookmark(pdf.id)
     }
 
     suspend fun createComicIndex(
@@ -369,8 +341,6 @@ class LibraryViewModel @Inject constructor (
                     input.copyTo(outputStream)
                 }
             }
-
-            createComicBookmark(comic.id)
 
             book.cover = cover
             book.totalProgress = i

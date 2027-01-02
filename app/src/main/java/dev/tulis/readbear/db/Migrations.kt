@@ -179,3 +179,114 @@ val MIGRATION_3_4 = object : Migration(3, 4) {
         """.trimIndent())
     }
 }
+
+val MIGRATION_4_5 = object : Migration(4, 5) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("""
+            CREATE TABLE `Snippet_temp`(`id`          INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                            `name`        TEXT NOT NULL,
+                            `description` TEXT,
+                            `path`        TEXT NOT NULL,
+                            `bookId`      INTEGER NOT NULL,
+                            `progress`    INTEGER,
+                            createdAt     INTEGER NOT NULL,
+                            FOREIGN KEY(`bookId`) REFERENCES `Book`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )
+        """.trimIndent())
+
+        db.execSQL("""
+            INSERT INTO Snippet_temp (id, name, description, path, bookId, progress, createdAt)
+            SELECT id, name, description, path, bookId, NULL, createdAt FROM Snippet;
+        """.trimIndent())
+
+        db.execSQL("DROP TABLE Snippet")
+        db.execSQL("ALTER TABLE Snippet_temp RENAME TO Snippet")
+        db.execSQL("CREATE INDEX index_Snippet_bookId ON Snippet(bookId)")
+
+        db.execSQL("ALTER TABLE Book ADD COLUMN additionalProgress INTEGER")
+
+        val cursor = db.query("SELECT id, type FROM Book")
+
+        cursor.use {
+            var i = 0
+
+            while (it.moveToNext()) {
+                val bookId = it.getLong(0)
+                val type = it.getString(1)
+
+                var progress: Int? = null
+                var additionalProgress: Int? = null
+
+                when(type) {
+                    "Pdf" -> {
+                        db.query(
+                            """
+                                SELECT 
+                                    page, pageOffset
+                                FROM PdfBookmark
+                                JOIN Pdf ON PdfBookmark.pdfId = Pdf.id
+                                WHERE bookId = ?
+                            """.trimIndent(),
+                            arrayOf(bookId)
+                        ).use { cursor ->
+                            if (cursor.moveToFirst()) {
+                                progress = cursor.getInt(0)
+                                additionalProgress = cursor.getInt(1)
+                            }
+                        }
+                    }
+
+                    "Comic" -> {
+                        db.query(
+                            """
+                                SELECT 
+                                    panelNumber, panelOffset
+                                FROM ComicBookmark
+                                JOIN Comic ON ComicBookmark.comicId = Comic.id
+                                WHERE bookId = ?
+                            """.trimIndent(),
+                            arrayOf(bookId)
+                        ).use { cursor ->
+                            if (cursor.moveToFirst()) {
+                                progress = cursor.getInt(0)
+                                additionalProgress = cursor.getInt(1)
+                            }
+                        }
+                    }
+
+                    "Epub" -> {
+                        db.query(
+                            """
+                                SELECT 
+                                    page, pagePercentage
+                                FROM EpubBookmark
+                                JOIN Epub ON EpubBookmark.epubId = Epub.id
+                                WHERE bookId = ?
+                            """.trimIndent(),
+                            arrayOf(bookId)
+                        ).use { cursor ->
+                            if (cursor.moveToFirst()) {
+                                progress = cursor.getInt(0)
+                                additionalProgress = -(cursor.getFloat(1) * 100).toInt()
+                            }
+                        }
+                    }
+                }
+
+                if(progress == null) {
+                    throw RuntimeException("Migration was unsuccessful. Hope this never runs!")
+                }
+
+                db.execSQL(
+                    "UPDATE Book SET progress = ?, additionalProgress = ? WHERE id = ?",
+                    arrayOf<Any>(progress!!, additionalProgress!!, bookId)
+                )
+
+                i++
+            }
+        }
+
+        db.execSQL("DROP TABLE EpubBookmark")
+        db.execSQL("DROP TABLE PdfBookmark")
+        db.execSQL("DROP TABLE ComicBookmark")
+    }
+}

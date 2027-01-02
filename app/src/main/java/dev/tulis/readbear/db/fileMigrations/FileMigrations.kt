@@ -3,24 +3,24 @@ package dev.tulis.readbear.db
 import android.content.Context
 import android.os.StatFs
 import androidx.compose.runtime.mutableStateListOf
+import androidx.core.content.edit
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.tulis.readbear.R
 import dev.tulis.readbear.db.entities.books.BookDao
+import dev.tulis.readbear.db.fileMigrations.CheckMigrationResult
 import dev.tulis.readbear.db.fileMigrations.FileMigration
 import dev.tulis.readbear.db.fileMigrations.FileMigrationState
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.security.MessageDigest
 import java.util.UUID
 import javax.inject.Inject
-import androidx.core.content.edit
-import dev.tulis.readbear.db.fileMigrations.CheckMigrationResult
-import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 
 @HiltViewModel

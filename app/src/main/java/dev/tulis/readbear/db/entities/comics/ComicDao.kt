@@ -6,7 +6,6 @@ import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Update
-import dev.tulis.readbear.db.relations.ComicWithBookmark
 import dev.tulis.readbear.db.relations.ComicWithPages
 import kotlinx.coroutines.flow.Flow
 
@@ -34,7 +33,6 @@ interface ComicDao {
     @Query("SELECT * FROM Comic WHERE bookId = :bookId")
     suspend fun getComicByBookId(bookId: Long): Comic
 
-    @Transaction
-    @Query("SELECT * FROM Comic WHERE id = :comicId")
-    fun getComicWithBookmark(comicId: Long): Flow<ComicWithBookmark>
+    @Query("SELECT * FROM Comic WHERE bookId = :bookId")
+    fun getFlowComicByBookId(bookId: Long): Flow<Comic>
 }

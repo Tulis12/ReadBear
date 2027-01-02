@@ -58,14 +58,12 @@ import dev.tulis.readbear.R
 import dev.tulis.readbear.db.entities.books.Book
 import dev.tulis.readbear.db.entities.snippets.Snippet
 import kotlinx.coroutines.launch
-import net.engawapg.lib.zoomable.rememberZoomState
 import java.io.File
 import java.util.UUID
 
 @Composable
 fun snippetScreenshooter(
     viewModel: SnippetViewModel = hiltViewModel(),
-    modifier: Modifier = Modifier,
     book: Book,
     progress: Int,
     content: @Composable () -> Unit
@@ -182,9 +180,7 @@ fun snippetScreenshooter(
                                 description = description,
                                 path = "${snippetFileName}.png",
                                 bookId = book.id,
-//                                page = 0,
-//                                pageProgress = 0, //progress.toLong()
-                                progress = 0
+                                progress = progress
                             )
 
                             file.outputStream().use { output ->

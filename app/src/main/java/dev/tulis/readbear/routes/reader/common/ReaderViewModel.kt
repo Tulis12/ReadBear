@@ -1,30 +1,28 @@
-package dev.tulis.readbear.routes.reader.pdf
+package dev.tulis.readbear.routes.reader.common
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.tulis.readbear.db.entities.books.Book
 import dev.tulis.readbear.db.entities.books.BookRepository
+import dev.tulis.readbear.db.entities.comics.Comic
+import dev.tulis.readbear.db.entities.comics.ComicDao
+import dev.tulis.readbear.db.entities.pdfs.Pdf
 import dev.tulis.readbear.db.entities.pdfs.PdfDao
-import dev.tulis.readbear.db.entities.pdfs.bookmarks.PdfBookmark
-import dev.tulis.readbear.db.entities.pdfs.bookmarks.PdfBookmarkDao
-import dev.tulis.readbear.db.relations.PdfWithBookmark
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import java.io.File
 import javax.inject.Inject
 
 @HiltViewModel
-class PdfReaderViewModel @Inject constructor (
+class ReaderViewModel @Inject constructor (
     private val pdfDao: PdfDao,
-    private val pdfBookmarkDao: PdfBookmarkDao,
     private val bookRepository: BookRepository,
+    private val comicDao: ComicDao,
     private val filesDir: File
 ) : ViewModel() {
-    fun updateBookmark(bookmark: PdfBookmark) {
-        viewModelScope.launch {
-            pdfBookmarkDao.update(bookmark)
-        }
+    fun getBookFlow(bookId: Long): Flow<Book> {
+        return bookRepository.getBookFlow(bookId)
     }
 
     fun updateBook(book: Book) {
@@ -37,11 +35,11 @@ class PdfReaderViewModel @Inject constructor (
         return bookRepository.getBook(bookId)
     }
 
-    fun getBookFlow(bookId: Long): Flow<Book> {
-        return bookRepository.getBookFlow(bookId)
+    fun getPdfByBookId(bookId: Long): Flow<Pdf> {
+        return pdfDao.getFlowPdfByBookId(bookId)
     }
 
-    fun getPdfWithBookmark(pdfId: Long): Flow<PdfWithBookmark> {
-        return pdfDao.getPdfWithBookmark(pdfId)
+    fun getComicByBookId(bookId: Long): Flow<Comic> {
+        return comicDao.getFlowComicByBookId(bookId)
     }
 }

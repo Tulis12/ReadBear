@@ -26,4 +26,8 @@ class SettingsViewModel @Inject constructor (
             pdfDao.update(pdf)
         }
     }
+
+    fun getPdfFlowByBookId(bookId: Long): Flow<Pdf> {
+        return pdfDao.getFlowPdfByBookId(bookId)
+    }
 }

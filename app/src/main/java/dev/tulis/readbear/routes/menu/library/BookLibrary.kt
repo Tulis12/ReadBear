@@ -55,13 +55,10 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import dev.tulis.readbear.AppViewModel
 import dev.tulis.readbear.R
 import dev.tulis.readbear.db.Settings
-import dev.tulis.readbear.db.entities.folders.bookFolder.BookFolderItem
 import dev.tulis.readbear.db.entities.folders.bookFolder.BookFolderItemType
 import dev.tulis.readbear.routes.menu.LibraryViewModel
 import dev.tulis.readbear.routes.menu.MenuState
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.onEach
-import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyGridState
@@ -196,6 +193,7 @@ fun BookLibrary(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
                 modifier = Modifier
                     .fillMaxSize()
+                    .padding(2.dp)
             ) {
                 if(extra) {
                     item(span = { GridItemSpan(maxLineSpan) }, key = -1L) {
@@ -252,8 +250,11 @@ fun BookLibrary(
                         Box {
                             when(item.type) {
                                 BookFolderItemType.Book -> {
-                                    val bookFlow by viewModel.getBookByItemId(item.id).collectAsState(null)
-                                    val book = bookFlow ?: return@ReorderableItem
+                                    val bookFlow = remember(item.id) {
+                                        viewModel.getBookByItemId(item.id)
+                                    }
+
+                                    val book by bookFlow.collectAsState(null)
 
                                     BookCover(
                                         appViewModel = appViewModel,

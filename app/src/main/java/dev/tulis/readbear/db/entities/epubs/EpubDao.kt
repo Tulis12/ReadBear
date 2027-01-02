@@ -4,10 +4,7 @@ import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
-import androidx.room.Transaction
 import androidx.room.Update
-import dev.tulis.readbear.db.relations.EpubWithBookmark
-import dev.tulis.readbear.db.relations.PdfWithBookmark
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -32,8 +29,4 @@ interface EpubDao {
 
     @Query("SELECT * FROM Epub WHERE bookId = :bookId")
     suspend fun getEpubByBookId(bookId: Long): Epub
-
-    @Transaction
-    @Query("SELECT * FROM Epub WHERE id = :epubId")
-    fun getEpubWithBookmark(epubId: Long): Flow<EpubWithBookmark>
 }

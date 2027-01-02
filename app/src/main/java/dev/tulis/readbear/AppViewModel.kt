@@ -70,12 +70,8 @@ class AppViewModel @Inject constructor(
     val importRequest = _importRequest.receiveAsFlow()
 
     fun requestImport(uri: Uri) {
-        println("import requested: vm=${System.identityHashCode(this)}, uri=$uri")
-
         viewModelScope.launch {
-            println("sending: vm=${System.identityHashCode(this)}")
             _importRequest.send(uri)
-            println("sent")
         }
     }
 }

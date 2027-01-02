@@ -9,14 +9,11 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import dev.tulis.readbear.db.entities.books.BookDao
 import dev.tulis.readbear.db.entities.comics.ComicDao
-import dev.tulis.readbear.db.entities.comics.bookmarks.ComicBookmarkDao
 import dev.tulis.readbear.db.entities.comics.pages.ComicPageDao
 import dev.tulis.readbear.db.entities.epubs.EpubDao
-import dev.tulis.readbear.db.entities.epubs.bookmarks.EpubBookmarkDao
 import dev.tulis.readbear.db.entities.folders.bookFolder.BookFolderDao
 import dev.tulis.readbear.db.entities.folders.bookFolder.BookFolderItemDao
 import dev.tulis.readbear.db.entities.pdfs.PdfDao
-import dev.tulis.readbear.db.entities.pdfs.bookmarks.PdfBookmarkDao
 import dev.tulis.readbear.db.entities.snippets.SnippetDao
 import jakarta.inject.Singleton
 import java.io.File
@@ -38,6 +35,7 @@ object DatabaseModule {
             .addMigrations(MIGRATION_1_2)
             .addMigrations(MIGRATION_2_3)
             .addMigrations(MIGRATION_3_4)
+            .addMigrations(MIGRATION_4_5)
             .build()
     }
 
@@ -81,13 +79,6 @@ object DatabaseModule {
     }
 
     @Provides
-    fun provideBookmarkDao(
-        database: AppDatabase
-    ): ComicBookmarkDao {
-        return database.comicBookmarkDao()
-    }
-
-    @Provides
     fun providePdfDao(
         database: AppDatabase
     ): PdfDao {
@@ -95,24 +86,10 @@ object DatabaseModule {
     }
 
     @Provides
-    fun providePdfBookmarkDao(
-        database: AppDatabase
-    ): PdfBookmarkDao {
-        return database.pdfBookmarkDao()
-    }
-
-    @Provides
     fun provideEpubDao(
         database: AppDatabase
     ): EpubDao {
         return database.epubDao()
-    }
-
-    @Provides
-    fun provideEpubBookmarkDao(
-        database: AppDatabase
-    ): EpubBookmarkDao {
-        return database.epubBookmarkDao()
     }
 
     @Provides

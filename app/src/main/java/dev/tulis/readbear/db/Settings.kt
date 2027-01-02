@@ -8,6 +8,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import dev.tulis.readbear.routes.menu.library.actions.SortingOption
 import dev.tulis.readbear.routes.menu.library.actions.SortingType
 import dev.tulis.readbear.settings.AlreadyReadOption
+import dev.tulis.readbear.settings.ComicReadingLayout
 import dev.tulis.readbear.settings.PdfReadingLayout
 import dev.tulis.readbear.settings.TooLongTextOption
 import dev.tulis.readbear.ui.theme.ThemeType
@@ -26,6 +27,7 @@ object Settings {
         val PROGRESS_ENABLED = booleanPreferencesKey("progressEnabled")
         val TIME_CLOCK_ENABLED = booleanPreferencesKey("timeClockEnabled")
         val PDF_LAYOUT = stringPreferencesKey("pdfLayout")
+        val COMIC_LAYOUT = stringPreferencesKey("comicLayout")
         val THEME_TYPE = stringPreferencesKey("themeType")
         val THEME = stringPreferencesKey("theme")
         val ALLOW_REVERSING_PROGRESS = stringPreferencesKey("allowReversingProgress")
@@ -66,6 +68,10 @@ object Settings {
 
                 pdfReadingLayout = PdfReadingLayout.valueOf(
                     preferences[SettingsKeys.PDF_LAYOUT]
+                        ?: "PAGED"
+                ),
+                comicReadingLayout = ComicReadingLayout.valueOf(
+                    preferences[SettingsKeys.COMIC_LAYOUT]
                         ?: "CONTINUOUS"
                 ),
 
@@ -101,6 +107,7 @@ object Settings {
         val progressEnabled: Boolean,
         val timeClockEnabled: Boolean,
         val pdfReadingLayout: PdfReadingLayout,
+        val comicReadingLayout: ComicReadingLayout,
         val themeType: ThemeType,
         val theme: String,
         val allowReversingProgress: Boolean,

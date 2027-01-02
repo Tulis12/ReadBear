@@ -58,7 +58,7 @@
     <string name="thanks_for_using">Huge thanks for using this app &lt;3</string>
     <string name="split_pages">Split pages in half</string>
     <string name="read_docs">Read docs</string>
-    <string name="split_pages_tooltip">If a scanned PDF page contains two book pages side by side, automatically split it into two separate pages so the PDF can be read like a normal document, with one page per PDF page. Forces Flipping mode.</string>
+    <string name="split_pages_tooltip">If a PDF document has pages with two content pages side by side (as is common in scans of physical books), automatically split it into two separate ones. In result, the document can be read like any other with one content page displayed at a time in the reader. Enabling this option automatically enables Flipping for this document.</string>
     <string name="this_pdf_settings">This PDF settings:</string>
     <string name="appearance">Appearance</string>
     <string name="language">Language:</string>
@@ -155,4 +155,9 @@
     <string name="sort_ascending">Ascending</string>
     <string name="click_again_to_finish_reodering">Click the sort button again to finish reordering</string>
     <string name="sort_by_recently_added">Recently added</string>
+    <string name="page">Page</string>
+    <string name="panel">Panel</string>
+    <string name="chapter">Chapter</string>
+    <string name="rerun_example">Rerun showcase</string>
+    <string name="source_not_avaliable">Sources are available only for snippets created in v0.9.7 or earlier.</string>
 </resources>

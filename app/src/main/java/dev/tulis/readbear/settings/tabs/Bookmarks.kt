@@ -95,11 +95,15 @@ fun BookmarkSettings(
                     ) {
                         Column(
                             verticalArrangement = Arrangement.spacedBy(5.dp, Alignment.CenterVertically),
-                            horizontalAlignment = Alignment.CenterHorizontally
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            modifier = Modifier.fillMaxWidth()
                         ) {
-                            Text(stringResource(R.string.allow_reversing_progress_tooltip), textAlign = TextAlign.Justify)
+                            Text(
+                                stringResource(R.string.allow_reversing_progress_tooltip),
+                                modifier = Modifier.fillMaxWidth(),
+                                textAlign = TextAlign.Justify // This does nothing literally, huh?
+                            )
                         }
-
                     }
                 },
                 state = tooltipState
